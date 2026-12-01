@@ -6,11 +6,20 @@
 [ext_resource type="Script" uid="uid://bd0s6uhldoha" path="res://scripts/mainmenu.gd" id="3_p57ef"]
 [ext_resource type="Script" uid="uid://bu5ehqdrmk7hf" path="res://scripts/deblevels.gd" id="4_u5sy4"]
 [ext_resource type="Script" uid="uid://d3wj67po3uwec" path="res://scripts/levels.gd" id="5_p57ef"]
+[ext_resource type="Script" uid="uid://0haim1c8y46d" path="res://scripts/settings.gd" id="7_gee14"]
 [ext_resource type="Script" uid="uid://cgs0ojxk4s10s" path="res://scripts/pause.gd" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://dcbhiu5vupkj2" path="res://scripts/ded.gd" id="9_vtaks"]
+[ext_resource type="Texture2D" uid="uid://0teqd51iajcu" path="res://assets/textures/you-ded.png" id="10_kvpfn"]
+[ext_resource type="Script" uid="uid://d1dltoi4n2nl" path="res://scripts/end.gd" id="11_dinhu"]
+[ext_resource type="Texture2D" uid="uid://bv5hbu31626hw" path="res://assets/textures/congrats.png" id="12_kvuet"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cvnsp"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_6t5aa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtaks"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
 
 [sub_resource type="Theme" id="Theme_wrm1d"]
 
@@ -37,6 +46,56 @@ cache/0/90/0/descent = 0.0
 cache/0/90/0/underline_position = 0.0
 cache/0/90/0/underline_thickness = 0.0
 cache/0/90/0/scale = 1.0
+cache/0/89/0/ascent = 0.0
+cache/0/89/0/descent = 0.0
+cache/0/89/0/underline_position = 0.0
+cache/0/89/0/underline_thickness = 0.0
+cache/0/89/0/scale = 1.0
+cache/0/88/0/ascent = 0.0
+cache/0/88/0/descent = 0.0
+cache/0/88/0/underline_position = 0.0
+cache/0/88/0/underline_thickness = 0.0
+cache/0/88/0/scale = 1.0
+cache/0/87/0/ascent = 0.0
+cache/0/87/0/descent = 0.0
+cache/0/87/0/underline_position = 0.0
+cache/0/87/0/underline_thickness = 0.0
+cache/0/87/0/scale = 1.0
+cache/0/86/0/ascent = 0.0
+cache/0/86/0/descent = 0.0
+cache/0/86/0/underline_position = 0.0
+cache/0/86/0/underline_thickness = 0.0
+cache/0/86/0/scale = 1.0
+cache/0/85/0/ascent = 0.0
+cache/0/85/0/descent = 0.0
+cache/0/85/0/underline_position = 0.0
+cache/0/85/0/underline_thickness = 0.0
+cache/0/85/0/scale = 1.0
+cache/0/84/0/ascent = 0.0
+cache/0/84/0/descent = 0.0
+cache/0/84/0/underline_position = 0.0
+cache/0/84/0/underline_thickness = 0.0
+cache/0/84/0/scale = 1.0
+cache/0/83/0/ascent = 0.0
+cache/0/83/0/descent = 0.0
+cache/0/83/0/underline_position = 0.0
+cache/0/83/0/underline_thickness = 0.0
+cache/0/83/0/scale = 1.0
+cache/0/82/0/ascent = 0.0
+cache/0/82/0/descent = 0.0
+cache/0/82/0/underline_position = 0.0
+cache/0/82/0/underline_thickness = 0.0
+cache/0/82/0/scale = 1.0
+cache/0/81/0/ascent = 0.0
+cache/0/81/0/descent = 0.0
+cache/0/81/0/underline_position = 0.0
+cache/0/81/0/underline_thickness = 0.0
+cache/0/81/0/scale = 1.0
+cache/0/80/0/ascent = 0.0
+cache/0/80/0/descent = 0.0
+cache/0/80/0/underline_position = 0.0
+cache/0/80/0/underline_thickness = 0.0
+cache/0/80/0/scale = 1.0
 
 [sub_resource type="Theme" id="Theme_p57ef"]
 
@@ -62,7 +121,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5999999, -0.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.9604645e-08)
 
 [node name="RayCast3D" type="RayCast3D" parent="PLayer/CamNode" unique_id=142248839]
-transform = Transform3D(20, 0, 0, 0, -8.742278e-07, -20, 0, 20, -8.742278e-07, 0, 0, -0.19999999)
+transform = Transform3D(1, 0, 0, 0, -8.742278e-07, -1, 0, 20, -4.371139e-08, 0, 0, -0.19999999)
+
+[node name="interactray" type="RayCast3D" parent="PLayer/CamNode" unique_id=249416172]
+transform = Transform3D(1, 0, 0, 0, -1.09278474e-07, -1, 0, 2.5, -4.371139e-08, 0, 0, -0.19999999)
+collision_mask = 3
 
 [node name="CanvasLayer" type="CanvasLayer" parent="PLayer" unique_id=457368955]
 
@@ -81,6 +144,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_iywne")
 
+[node name="floor" type="CSGBox3D" parent="." unique_id=1740051552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_vtaks")
+
 [node name="gui" type="Control" parent="." unique_id=1624465427]
 process_mode = 3
 layout_mode = 3
@@ -89,12 +157,14 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="mainmenu" type="Control" parent="gui" unique_id=1064931890]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("3_p57ef")
 
 [node name="_main" type="CanvasLayer" parent="gui/mainmenu" unique_id=794745379]
+visible = false
 
 [node name="Levels" type="Button" parent="gui/mainmenu/_main" unique_id=153033167]
 anchors_preset = -1
@@ -107,7 +177,7 @@ offset_top = -17.35202
 offset_right = 83.03999
 offset_bottom = 17.64798
 grow_vertical = 2
-text = "Levels"
+text = "Play demo"
 
 [node name="Settings" type="Button" parent="gui/mainmenu/_main" unique_id=1278989067]
 anchors_preset = -1
@@ -135,20 +205,42 @@ offset_bottom = 17.207977
 grow_vertical = 2
 text = "Exit"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="gui/mainmenu/_main" unique_id=335670982]
+[node name="GameName" type="RichTextLabel" parent="gui/mainmenu/_main" unique_id=335670982]
 anchors_preset = -1
-anchor_left = 0.171
+anchor_left = 0.287
 anchor_top = 0.17600001
-anchor_right = 0.171
+anchor_right = 0.287
 anchor_bottom = 0.17600001
-offset_left = -175.992
+offset_left = -309.624
 offset_top = -64.04801
-offset_right = 332.008
+offset_right = 309.376
 offset_bottom = 63.952003
 theme = SubResource("Theme_wrm1d")
+theme_override_colors/default_color = Color(0.7294118, 0.7372549, 0.73333335, 1)
 theme_override_fonts/normal_font = SubResource("FontFile_3dryh")
 theme_override_font_sizes/normal_font_size = 90
-text = "Temp name"
+text = "Jump Run Gun"
+
+[node name="Splash" type="RichTextLabel" parent="gui/mainmenu/_main" unique_id=1226318339]
+anchors_preset = -1
+anchor_left = 0.54
+anchor_top = 0.21900001
+anchor_right = 0.54
+anchor_bottom = 0.21900001
+offset_left = -150.08002
+offset_top = -19.912003
+offset_right = 149.91998
+offset_bottom = 20.087997
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.2617994
+pivot_offset = Vector2(150, 20)
+tooltip_text = "literally came up with it in 5 mins lol"
+text = "Placeholder Splash"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="_levels" type="CanvasLayer" parent="gui/mainmenu" unique_id=1464886575]
 visible = false
@@ -165,6 +257,18 @@ offset_top = -3152.8003
 offset_right = -3934.224
 offset_bottom = -3048.8003
 text = "^Tutorial1"
+
+[node name="demo" type="Button" parent="gui/mainmenu/_levels" unique_id=1132785340]
+anchors_preset = -1
+anchor_left = 3.5870001
+anchor_top = 5.1000004
+anchor_right = 3.5870001
+anchor_bottom = 5.1000004
+offset_left = -3917.224
+offset_top = -3152.8003
+offset_right = -3808.224
+offset_bottom = -3048.8003
+text = "demo"
 
 [node name="Back" type="Button" parent="gui/mainmenu/_levels" unique_id=1050080409]
 anchors_preset = -1
@@ -184,26 +288,157 @@ script = ExtResource("4_u5sy4")
 
 [node name="Debug" type="Button" parent="gui/mainmenu/_deblevels" unique_id=45509358]
 anchors_preset = -1
-anchor_left = 3.5870001
-anchor_top = 5.1000004
-anchor_right = 3.5870001
-anchor_bottom = 5.1000004
-offset_left = -4043.224
-offset_top = -3152.8003
-offset_right = -3934.224
-offset_bottom = -3048.8003
+anchor_left = 0.125
+anchor_top = 0.31500003
+anchor_right = 0.125
+anchor_bottom = 0.31500003
+offset_left = -55.0
+offset_top = -52.12001
+offset_right = 54.0
+offset_bottom = 51.87999
 text = "^debug"
+
+[node name="NodesDeb" type="Button" parent="gui/mainmenu/_deblevels" unique_id=1252218592]
+anchors_preset = -1
+anchor_left = 0.125
+anchor_top = 0.31500003
+anchor_right = 0.125
+anchor_bottom = 0.31500003
+offset_left = 82.0
+offset_top = -52.12001
+offset_right = 191.0
+offset_bottom = 51.87999
+text = "nodes-deb"
 
 [node name="Back" type="Button" parent="gui/mainmenu/_deblevels" unique_id=1477021451]
 anchors_preset = -1
-anchor_left = 1.1370001
-anchor_top = 0.625
-anchor_right = 1.1370001
-anchor_bottom = 0.625
-offset_left = -1293.8241
-offset_top = -392.0
-offset_right = -1234.8241
-offset_bottom = -361.0
+anchor_left = 0.039
+anchor_top = 0.044000003
+anchor_right = 0.039
+anchor_bottom = 0.044000003
+offset_left = -28.928001
+offset_top = -15.512003
+offset_right = 30.071999
+offset_bottom = 15.487997
+text = "back"
+
+[node name="_settings" type="CanvasLayer" parent="gui" unique_id=857330558]
+visible = false
+script = ExtResource("7_gee14")
+
+[node name="TabContainer" type="TabContainer" parent="gui/_settings" unique_id=1947016879]
+offset_left = 50.0
+offset_top = 85.0
+offset_right = 1120.0
+offset_bottom = 545.0
+current_tab = 1
+
+[node name="General" type="Label" parent="gui/_settings/TabContainer" unique_id=29150090]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Fullscreen" type="CheckBox" parent="gui/_settings/TabContainer/General" unique_id=342526723]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07300001
+anchor_top = 0.120000005
+anchor_right = 0.07300001
+anchor_bottom = 0.120000005
+offset_left = -53.11001
+offset_top = -15.480003
+offset_right = 53.88999
+offset_bottom = 15.519997
+text = "Fullscreen
+
+"
+
+[node name="Vsync" type="CheckBox" parent="gui/_settings/TabContainer/General" unique_id=788894676]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058000002
+anchor_top = 0.192
+anchor_right = 0.058000002
+anchor_bottom = 0.192
+offset_left = -37.06
+offset_top = -15.368004
+offset_right = 36.94
+offset_bottom = 15.631996
+text = "VSync"
+
+[node name="FpsCounter" type="CheckBox" parent="gui/_settings/TabContainer/General" unique_id=1814634670]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.071
+anchor_top = 0.26500002
+anchor_right = 0.071
+anchor_bottom = 0.26500002
+offset_left = -50.97
+offset_top = -15.685005
+offset_right = 51.03
+offset_bottom = 15.314995
+text = "Show FPS"
+
+[node name="HideSplash" type="CheckBox" parent="gui/_settings/TabContainer/General" unique_id=1400327001]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.079
+anchor_top = 0.418
+anchor_right = 0.079
+anchor_bottom = 0.418
+offset_left = -59.530006
+offset_top = -15.322006
+offset_right = 59.469994
+offset_bottom = 15.677994
+text = "Hide Splash"
+
+[node name="Graphics" type="Label" parent="gui/_settings/TabContainer" unique_id=1801564237]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="HSlider" type="HSlider" parent="gui/_settings/TabContainer/Graphics" unique_id=1676421004]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 28.0
+offset_right = 487.0
+offset_bottom = 60.0
+min_value = 60.0
+max_value = 90.0
+value = 60.0
+
+[node name="Label" type="Label" parent="gui/_settings/TabContainer/Graphics" unique_id=341780372]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 5.0
+offset_right = 53.0
+offset_bottom = 28.0
+text = "FOV: "
+
+[node name="Audio" type="Label" parent="gui/_settings/TabContainer" unique_id=1925090655]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Controls" type="Label" parent="gui/_settings/TabContainer" unique_id=1727297315]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Gameplay" type="Label" parent="gui/_settings/TabContainer" unique_id=22780044]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="Back" type="Button" parent="gui/_settings" unique_id=700033642]
+anchors_preset = -1
+anchor_left = 0.039
+anchor_top = 0.044000003
+anchor_right = 0.039
+anchor_bottom = 0.044000003
+offset_left = -28.928001
+offset_top = -15.512003
+offset_right = 30.071999
+offset_bottom = 15.487997
 text = "back"
 
 [node name="_pausemenu" type="CanvasLayer" parent="gui" unique_id=1286632169]
@@ -241,6 +476,22 @@ text = "Resume"
 flat = true
 alignment = 0
 
+[node name="Retry" type="Button" parent="gui/_pausemenu" unique_id=1630580035]
+anchors_preset = -1
+anchor_left = 2.8370001
+anchor_top = 7.5250006
+anchor_right = 2.8370001
+anchor_bottom = 7.5250006
+offset_left = -3205.224
+offset_top = -4554.2
+offset_right = -3104.224
+offset_bottom = -4512.2
+theme = SubResource("Theme_ivo7y")
+theme_override_font_sizes/font_size = 24
+text = "Retry"
+flat = true
+alignment = 0
+
 [node name="Settings" type="Button" parent="gui/_pausemenu" unique_id=953435831]
 anchors_preset = -1
 anchor_left = 2.8370001
@@ -248,9 +499,9 @@ anchor_top = 8.85
 anchor_right = 2.8370001
 anchor_bottom = 8.85
 offset_left = -3205.224
-offset_top = -5401.8003
+offset_top = -5369.8003
 offset_right = -3112.224
-offset_bottom = -5359.8003
+offset_bottom = -5327.8003
 theme = SubResource("Theme_ivo7y")
 theme_override_font_sizes/font_size = 24
 text = "Settins'"
@@ -264,12 +515,71 @@ anchor_top = 10.3
 anchor_right = 2.8370001
 anchor_bottom = 10.3
 offset_left = -3205.224
-offset_top = -6288.4
+offset_top = -6256.4
 offset_right = -3066.224
-offset_bottom = -6246.4
+offset_bottom = -6214.4
 theme = SubResource("Theme_ivo7y")
 theme_override_font_sizes/font_size = 24
 text = "Main Menu"
+flat = true
+alignment = 0
+
+[node name="ded" type="CanvasLayer" parent="gui" unique_id=252753656]
+process_mode = 3
+visible = false
+script = ExtResource("9_vtaks")
+
+[node name="TextureRect" type="TextureRect" parent="gui/ded" unique_id=2063242738]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 39.0
+offset_right = 874.0
+offset_bottom = 338.0
+texture = ExtResource("10_kvpfn")
+stretch_mode = 4
+
+[node name="Retry" type="Button" parent="gui/ded" unique_id=1862322746]
+anchors_preset = -1
+anchor_left = 2.8370001
+anchor_top = 7.5250006
+anchor_right = 2.8370001
+anchor_bottom = 7.5250006
+offset_left = -2830.224
+offset_top = -4477.2
+offset_right = -2729.224
+offset_bottom = -4435.2
+theme = SubResource("Theme_ivo7y")
+theme_override_font_sizes/font_size = 24
+text = "Retry ?"
+flat = true
+alignment = 0
+
+[node name="end" type="CanvasLayer" parent="gui" unique_id=1662385877]
+process_mode = 3
+script = ExtResource("11_dinhu")
+
+[node name="TextureRect" type="TextureRect" parent="gui/end" unique_id=351811078]
+texture_filter = 1
+offset_left = 106.0
+offset_top = -19.0
+offset_right = 1072.0
+offset_bottom = 402.0
+texture = ExtResource("12_kvuet")
+stretch_mode = 4
+
+[node name="Exit" type="Button" parent="gui/end" unique_id=1701904054]
+anchors_preset = -1
+anchor_left = 2.8370001
+anchor_top = 7.5250006
+anchor_right = 2.8370001
+anchor_bottom = 7.5250006
+offset_left = -2824.224
+offset_top = -4384.2
+offset_right = -2723.224
+offset_bottom = -4342.2
+theme = SubResource("Theme_ivo7y")
+theme_override_font_sizes/font_size = 24
+text = "exit"
 flat = true
 alignment = 0
 

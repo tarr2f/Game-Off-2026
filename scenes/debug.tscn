@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://btu530iyamiyy"]
 
 [ext_resource type="Texture2D" uid="uid://b1kledymotsxu" path="res://assets/textures/debug.png" id="1_lgrwq"]
+[ext_resource type="Script" uid="uid://83kh60fpxda5" path="res://scripts/prop.gd" id="2_4pmxj"]
+[ext_resource type="Script" uid="uid://d1a8kuaflhqht" path="res://scripts/shiftnode.gd" id="3_3vd64"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txpwr"]
 albedo_texture = ExtResource("1_lgrwq")
 
 [sub_resource type="BoxMesh" id="BoxMesh_8rwly"]
-size = Vector3(6, 0.2, 6)
+size = Vector3(6, 0.1, 6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wrmqo"]
 size = Vector3(6, 0.2, 6)
@@ -19,6 +21,21 @@ size = Vector3(6, 0.2, 6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rwly"]
 size = Vector3(6, 3, 6)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4pmxj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_o5by2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ivo7y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqhvd"]
+albedo_color = Color(0.3019608, 0.57254905, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kayp2"]
+albedo_color = Color(1, 0.45882353, 0.13333334, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j2wbo"]
+albedo_color = Color(0.13333334, 1, 0.45882353, 1)
 
 [node name="Node3D" type="Node3D" unique_id=2043107046]
 
@@ -84,7 +101,7 @@ shape = SubResource("BoxShape3D_wrmqo")
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1786452477 groups=["prop"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.502051, -4.4)
 physics_material_override = SubResource("PhysicsMaterial_qmcnp")
-freeze = true
+script = ExtResource("2_4pmxj")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=415142702]
 mesh = SubResource("BoxMesh_wrmqo")
@@ -112,3 +129,50 @@ shape = SubResource("BoxShape3D_8rwly")
 
 [node name="SpawnPos" type="Marker3D" parent="." unique_id=363594784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.342457, 0)
+
+[node name="RigidBody3D3" type="RigidBody3D" parent="." unique_id=735883261 groups=["prop"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+physics_material_override = SubResource("PhysicsMaterial_4pmxj")
+script = ExtResource("2_4pmxj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D3" unique_id=1235933871]
+mesh = SubResource("SphereMesh_o5by2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3" unique_id=1919566824]
+shape = SubResource("BoxShape3D_ivo7y")
+
+[node name="ModeShift02" type="CSGSphere3D" parent="." unique_id=1380343179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 6.1000004)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+radius = 0.4
+radial_segments = 11
+rings = 4
+smooth_faces = false
+material = SubResource("StandardMaterial3D_hqhvd")
+script = ExtResource("3_3vd64")
+
+[node name="ModeShift01" type="CSGSphere3D" parent="." unique_id=247393697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.3, 6.1000004)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+radius = 0.4
+radial_segments = 11
+rings = 4
+smooth_faces = false
+material = SubResource("StandardMaterial3D_kayp2")
+script = ExtResource("3_3vd64")
+
+[node name="ModeShift03" type="CSGSphere3D" parent="." unique_id=1817498933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3000001, 1.3, 6.1000004)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+radius = 0.4
+radial_segments = 11
+rings = 4
+smooth_faces = false
+material = SubResource("StandardMaterial3D_j2wbo")
+script = ExtResource("3_3vd64")

@@ -36,9 +36,21 @@ silly-note: why am i putting _ in front of ui group-names?? i have no idea but i
 ~  Nov.17
 literally only added the current release into the repo
 
-  Nov.18
+23.19  Nov.18
 put main menu into its own control node for organizational purpaces: had to redo most the imports once again...
 made the menu node render a generic back button instead of having every single main-menu menu have its own back button. why? idk, why not i guess lol
-^ nvm, reverted that cause it caused to much trouble with double-connecting or something. made cube keep velocity after freeze tho.
-note: ill maybe not commit daily cause ill focus on making levels over the week.
+^ nvm, reverted that cause it caused to much trouble with double-connecting or something. 
+note: ill maybe not commit daily cause ill focus on making levels and assets over the week.
 silly-note: vocaloid songs r rlly good actually! you guys gotta listen to those if you dont already.
+
+~  Nov.19-Nov.22
+tried to learn music making in LMMS and Hydrogen and i am absolute sh!t in doing it lol
+- at least i got some drum patterns and a bit more knolage about piano. ill try to make something actually listenable
+
+~ Nov.23
+after (totally) careful consideration, decided to name the game "Jump Run Gun" (cause jump and run and then you got the gun :D get it??)
+
+~  Nov.25-26
+added prop-grab mechanic and launching yourself in the air with those
+added retry button in apuse menu
+added splash texts

@@ -3,9 +3,9 @@ extends ColorRect
 func _process(delta: float) -> void:
 	match gungun.guntype:
 		1:
-			color = Color.LIGHT_GREEN
+			color = Color("#22FF75")
 		2:
-			color = Color("#FF7525")
+			color = Color("#FF7522")
 		3:
 			color = Color("#2275FF")
 		4:

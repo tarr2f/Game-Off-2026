@@ -12,8 +12,13 @@ func shoot(ray: RayCast3D) -> void:
 			var target = ray.get_collider()
 			match guntype:
 				1:
-					target.freeze = not ray.get_collider().freeze
-					print("object frozen")
+					var saved_vel = target.linear_velocity
+					target.freeze = true
+					print("object frozen. saved velocity: ", saved_vel)
+					await get_tree().create_timer(5.0).timeout
+					print("object de-frozen. saved velocity: ", saved_vel)
+					target.freeze = false
+					target.linear_velocity = saved_vel
 				2:
 					groupswch(target, "speedy")
 				3:
@@ -24,15 +29,6 @@ func shoot(ray: RayCast3D) -> void:
 				_:
 					print("if its set to do nothing, nothing happens") 
 					# TODO - add stuff and remember to change modecount you idiot
-
-# HACK: omega debug - remove in playable build of game
-func _process(float) -> void:
-	if Input.is_action_just_pressed("wheel_up"):
-		guntype = clamp(guntype + 1, 0, modecount)
-		print("mode: ", guntype)
-	if Input.is_action_just_pressed("wheel_down"):
-		guntype = clamp(guntype - 1, 0, modecount)
-		print("mode: ", guntype)
 
 func groupswch(target: RigidBody3D, group: String) -> void:
 	if target.is_in_group(group):
